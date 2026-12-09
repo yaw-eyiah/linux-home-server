@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source /home/yaw/.alert.conf
+[ -f /home/yaw/.alert.conf ] && source /home/yaw/.alert.conf
 
 line=$(tail -n 1 /home/yaw/health.log)
 alerts="/home/yaw/alerts.log"

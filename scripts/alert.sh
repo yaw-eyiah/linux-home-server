@@ -2,7 +2,8 @@
 
 [ -f /home/yaw/.alert.conf ] && source /home/yaw/.alert.conf
 
-line=$(tail -n 1 /home/yaw/health.log)
+log="${1:-/home/yaw/health.log}"
+line=$(tail -n 1 "$log")
 alerts="/home/yaw/alerts.log"
 flag="/home/yaw/.alert_sent"
 stamp=$(date '+%Y-%m-%d %H:%M')
@@ -18,10 +19,10 @@ notify() {
 temp=$(echo "$line" | grep -oE 'temp [0-9.]+' | awk '{print $2}')
 disk=$(echo "$line" | grep -oE 'disk [0-9]+' | awk '{print $2}')
 mem=$(echo "$line" | grep -oE 'mem [0-9]+' | awk '{print $2}')
-problems=$(echo "$line" | grep -cE 'inactive|failed')
+down=$(echo "$line" | grep -oE '[a-z]+ (inactive|failed)' | paste -sd, - | sed 's/,/, /g')
 
-if [ "$problems" -gt 0 ]; then
-    notify "a service is down"
+if [ -n "$down" ]; then
+    notify "service problem: $down"
 fi
 
 if [ -n "$temp" ] && [ "${temp%.*}" -gt 80 ]; then

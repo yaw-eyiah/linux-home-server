@@ -1,0 +1,13 @@
+# secrets
+.alert.conf
+*.key
+*.crt
+.ssh/
+
+# generated data
+*.log
+.alert_sent
+backups/
+
+# backups made while editing
+*.bak
